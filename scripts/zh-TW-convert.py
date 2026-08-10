@@ -2,18 +2,25 @@
 """
 正體中文（台灣）轉換 pipeline — byoungd/up → tboydar/up-zh-TW
 
-三階段：
-  1. OpenCC s2twp        字元 + 基本台灣用語（最重的一層）
-  2. tw-dict.txt          自訂無歧義用語（安全全域替換）
-  3. 只/隻 regex 修正      OpenCC 一對多錯誤（隻用→只用 等）
+四階段：
+  1. 專有名詞保護        公司名/人名換成哨符，避免 s2twp 誤轉（字節→位元組）
+  2. OpenCC s2twp        字元 + 基本台灣用語（最重的一層）
+  3. tw-dict.txt          自訂無歧義用語，fixpoint 迭代（處理規則連鎖）
+  4. 一對多 regex 修正    OpenCC 選錯的字（只/隻、制/製、週/周、後/后…）
 
-另有 tw-review.txt：語境相依、有風險的詞（質量/數據/訪問），
-本程式「只報告出現位置、不自動替換」，交由人工或 subagent 判斷。
+另有 tw-review.txt：語境相依、有風險的詞（大數據/數據/訪問），
+本程式「只報告出現位置、不自動替換」，交由人工判斷。
+
+轉換範圍：docs/ 底下的 .md，排除 docs/en/（英文版）。
+根目錄的 README.md 刻意不納入 —— 它是本專案自行維護的說明文件，
+其中含有轉換規則的描述文字（例如「臺/台」「後/后」），若一併轉換會
+把規則說明本身改成自我矛盾的內容（臺/台 → 台/台）。
 
 用法：
   python3 scripts/zh-TW-convert.py            # 轉換 docs/（排除 docs/en/），in-place
   python3 scripts/zh-TW-convert.py --dry-run   # 只報告，不改檔
   python3 scripts/zh-TW-convert.py --report    # 只印語境相依詞的審校報告
+  python3 scripts/test_convert.py              # 回歸測試
 """
 from __future__ import annotations
 

@@ -15,6 +15,168 @@
 
 這份指南不販賣焦慮，也不承諾捷徑。它想交付的是三件事：一套可執行的英文學習系統，一套使用 AI 學習與升級能力的方法，以及一份從低谷重新站起來的真實樣本。
 
+## 📊 一張圖看懂
+
+<summary>四張圖掌握全書：走什麼路、練什麼能力、Day 0 起怎麼做、每週怎麼循環。</summary>
+
+### 🗺️ 人生進階路線圖：五個階段
+
+先把輸入打開，再把能力練出來，最後把能力放進真實生活裡檢驗。這是一個會回流的循環，不是一條直線。
+
+```mermaid
+graph LR
+    Start(["📖 人生<br/>進階指南"])
+
+    A["<b>① 打開輸入</b><br/>━━━━━<br/>用英文連結更大的世界<br/>閱讀與聽力擴大邊界"]
+    B["<b>② 訓練輸出</b><br/>━━━━━<br/>口語・寫作・複述<br/>專案與 AI 回饋"]
+    C["<b>③ 形成作品</b><br/>━━━━━<br/>文章・專案・報告<br/>產品・課程"]
+    D["<b>④ 復盤人生</b><br/>━━━━━<br/>失敗・關係・身體<br/>事業・選擇"]
+    E["<b>⑤ 服務現實</b><br/>━━━━━<br/>工作・創業・家庭<br/>鄉土・產業"]
+
+    Start ==> A ==> B ==> C ==> D ==> E
+    E -.->|"能力沉澱後，再次擴大輸入"| A
+
+    style Start fill:#e7f5ff,stroke:#1971c2,stroke-width:3px,color:#1971c2
+    style A fill:#d3f9d8,stroke:#2f9e44,stroke-width:2px,color:#2f9e44
+    style B fill:#ffe8cc,stroke:#d9480f,stroke-width:2px,color:#d9480f
+    style C fill:#c5f6fa,stroke:#0c8599,stroke-width:2px,color:#0c8599
+    style D fill:#f3d9fa,stroke:#862e9c,stroke-width:2px,color:#862e9c
+    style E fill:#fff4e6,stroke:#e67700,stroke-width:2px,color:#e67700
+```
+
+### 🎯 英文能力鏈路：七篇怎麼串起來
+
+從校準方向開始，先建立輸入，再練習輸出，最後讓 AI 成為訓練夥伴。**AI 的回饋會回流到單字與弱項**，形成閉環。
+
+```mermaid
+graph LR
+    subgraph s0["起點：校準方向"]
+        U["🧭 認知篇<br/>為什麼學・學到哪"]
+        V["📇 單字篇<br/>詞彙量・記憶・複習"]
+    end
+
+    subgraph s1["輸入：讓英文進入日常"]
+        L["🎧 聽力篇<br/>精聽與泛聽"]
+        R["📚 閱讀篇<br/>原版書・文件・社群"]
+    end
+
+    subgraph s2["輸出：把理解變成表達"]
+        S["🗣️ 口語篇<br/>音標・朗讀・複述"]
+        W["✍️ 寫作篇<br/>結構・練習・工具"]
+    end
+
+    subgraph s3["場景：AI 當訓練夥伴"]
+        AI["🤖 用 AI 學英文<br/>Live・quiz・Canvas"]
+    end
+
+    U --> V
+    V ==> L
+    V ==> R
+    L ==> S
+    R ==> W
+    S --> AI
+    W --> AI
+    AI -.->|"回饋錯誤<br/>回到弱項再練"| V
+
+    style U fill:#d3f9d8,stroke:#2f9e44,color:#2f9e44
+    style V fill:#d3f9d8,stroke:#2f9e44,color:#2f9e44
+    style L fill:#e7f5ff,stroke:#1971c2,color:#1971c2
+    style R fill:#e7f5ff,stroke:#1971c2,color:#1971c2
+    style S fill:#ffe8cc,stroke:#d9480f,color:#d9480f
+    style W fill:#ffe8cc,stroke:#d9480f,color:#d9480f
+    style AI fill:#f3d9fa,stroke:#862e9c,color:#862e9c
+```
+
+### 📅 Day 0 起的 90 天旅程
+
+如果你不知道從哪裡開始，這是一條具體的路徑。每個階段都對應書中的章節，做完一輪再設定下一個 90 天。
+
+```mermaid
+graph LR
+    D0["<b>Day 0</b><br/>校準方向<br/>━━━━━<br/>讀「認知篇」<br/>選定一個具體目標<br/>不用焦慮偽裝努力"]
+    D1["<b>Day 1-7</b><br/>打地基<br/>━━━━━<br/>讀「單字篇」<br/>定下記憶與複習節奏<br/>備一本同步生詞本"]
+    D2["<b>Day 8-30</b><br/>打開輸入<br/>━━━━━<br/>讀「聽力篇」「閱讀篇」<br/>精聽與泛聽分開<br/>原版書・文件・社群"]
+    D3["<b>Day 31-60</b><br/>練習輸出<br/>━━━━━<br/>讀「口語篇」「寫作篇」<br/>音標・朗讀・複述<br/>每週一篇可檢查寫作"]
+    D4["<b>Day 61-90</b><br/>產出作品<br/>━━━━━<br/>讀「用 AI 學英文」<br/>Live 練口語・Canvas<br/>交付一個真實作品"]
+
+    D0 ==> D1 ==> D2 ==> D3 ==> D4
+    D4 -.->|"能力沉澱後<br/>設定下一個 90 天"| D0
+
+    style D0 fill:#e7f5ff,stroke:#1971c2,stroke-width:2px,color:#1971c2
+    style D1 fill:#d3f9d8,stroke:#2f9e44,stroke-width:2px,color:#2f9e44
+    style D2 fill:#fff4e6,stroke:#e67700,stroke-width:2px,color:#e67700
+    style D3 fill:#ffe8cc,stroke:#d9480f,stroke-width:2px,color:#d9480f
+    style D4 fill:#c5f6fa,stroke:#0c8599,stroke-width:2px,color:#0c8599
+```
+
+### 🔁 每週訓練循環：一週怎麼過
+
+90 天是方向，這張圖是執行。**每週只選一個小目標**，最後留下一個可檢查的輸出——不是「我讀了」，而是「我做出了」。
+
+```mermaid
+graph LR
+    M(["🎯 本週<br/>一個小目標"])
+    T1["📥 輸入訓練<br/>聽・讀"]
+    T2["📤 輸出練習<br/>說・寫"]
+    F["🤖 AI 回饋<br/>只指出最重要的錯"]
+    RV["🔁 間隔複習<br/>測驗・卡片・清單"]
+    OUT(["📦 一個可檢查<br/>的輸出"])
+
+    M ==> T1
+    T1 ==> T2
+    T2 ==> F
+    F ==> RV
+    RV ==> OUT
+    OUT -.->|"下週：修正弱項<br/>再設一個小目標"| M
+
+    style M fill:#e7f5ff,stroke:#1971c2,stroke-width:3px,color:#1971c2
+    style T1 fill:#d3f9d8,stroke:#2f9e44,color:#2f9e44
+    style T2 fill:#ffe8cc,stroke:#d9480f,color:#d9480f
+    style F fill:#f3d9fa,stroke:#862e9c,color:#862e9c
+    style RV fill:#fff4e6,stroke:#e67700,color:#e67700
+    style OUT fill:#c5f6fa,stroke:#0c8599,stroke-width:3px,color:#0c8599
+```
+
+### 🤖 AI 學習系統：七個步驟
+
+把 AI 當成完整的學習系統，而不是翻譯機。這套底層方法不只適用英文——程式設計、考試、行業研究都能沿用。
+
+```mermaid
+graph TB
+    G["① 明確目標<br/>學會什麼・到什麼程度"]
+    MAT["② 整理材料<br/>書・課程・文件・影片"]
+    EX["③ 分步講解<br/>拆開難點，不直接給結論"]
+    OUT["④ 逼你輸出<br/>複述・寫程式・做題・寫文章"]
+    FB["⑤ 糾錯回饋<br/>指出最重要的錯，並讓你重做"]
+    RV["⑥ 間隔複習<br/>測驗・卡片・清單・復盤"]
+    DEL["⑦ 專案交付<br/>做出真實作品"]
+
+    G ==> MAT ==> EX ==> OUT ==> FB ==> RV ==> DEL
+    FB -.->|"錯誤回流"| EX
+    RV -.->|"遺忘曲線觸發"| OUT
+    DEL -.->|"下一個目標"| G
+
+    subgraph apply["同一套方法可套用於"]
+        direction LR
+        S1["英文"]
+        S2["程式設計"]
+        S3["考試證書"]
+        S4["行業研究"]
+        S5["產品方案"]
+    end
+
+    DEL --> apply
+
+    style G fill:#e7f5ff,stroke:#1971c2,stroke-width:3px,color:#1971c2
+    style MAT fill:#d3f9d8,stroke:#2f9e44,color:#2f9e44
+    style EX fill:#e5dbff,stroke:#5f3dc4,color:#5f3dc4
+    style OUT fill:#ffe8cc,stroke:#d9480f,color:#d9480f
+    style FB fill:#ffe3e3,stroke:#c92a2a,color:#c92a2a
+    style RV fill:#fff4e6,stroke:#e67700,color:#e67700
+    style DEL fill:#c5f6fa,stroke:#0c8599,stroke-width:3px,color:#0c8599
+    style apply fill:#f8f9fa,stroke:#868e96,color:#868e96
+```
+
 ## 你能獲得什麼
 
 - **一條英文進階主線**：從認知、單字、聽力、閱讀，到口語、寫作和 AI 場景訓練，按能力鏈路逐步推進。
@@ -213,7 +375,45 @@ AI 是這個時代遞到普通人手裡的一把新工具。它可以只是玩�
 - **重跑方式**：`python3 scripts/zh-TW-convert.py`（需先 `brew install opencc`）
   - `--dry-run` 只報告不改檔｜`--report` 列出語境相依詞供人工判斷
 - **回歸測試**：`python3 scripts/test_convert.py` — 51 項測試，其中 **22 項為誤傷測試**，確保「一隻貓」「周長」「皇后」「牛肉麵」「這只不過」「批准」等正確用法不會被規則改壞。
+- **轉換範圍**：只跑 `docs/`（排除 `docs/en/` 英文版）。本檔（根目錄 README）刻意不納入自動轉換 —— 它含有轉換規則的描述文字，一併轉換會讓規則說明本身變成自我矛盾的內容。
 - **回報問題 / 補充用語**：歡迎至 [Issues](https://github.com/tboydar/up-zh-TW/issues) 提出，或直接編輯 [`scripts/tw-dict.txt`](scripts/tw-dict.txt)。
+
+#### 轉換流程圖解
+
+```mermaid
+graph TB
+    SRC[("📄 上游簡體原文<br/>byoungd/up")]
+
+    P1["🛡️ ① 專有名詞保護<br/>公司名・人名 → 哨符<br/>避免『字節』→『位元組』"]
+    P2["🔄 ② OpenCC s2twp<br/>字元與基本台灣用語"]
+    P3["📖 ③ 台灣用語詞典<br/>單字・履歷・國中・透過<br/>fixpoint 迭代處理連鎖規則"]
+    P4["🔧 ④ 一對多字元修正<br/>共 11 組易錯字<br/>只隻・制製・週周・後后<br/>乾幹・裡里・麵面・髮發"]
+    P5["♻️ 還原專有名詞"]
+
+    OUT[("🇹🇼 正體中文台灣版")]
+    TEST{{"🧪 回歸測試 51 項<br/>含 22 項誤傷測試"}}
+    REV["📋 tw-review.txt<br/>語境相依詞<br/>不自動換，人工判斷"]
+
+    SRC ==> P1 ==> P2 ==> P3 ==> P4 ==> P5 ==> OUT
+    OUT --> TEST
+    TEST -.->|"失敗則修規則<br/>重跑"| P3
+    P3 -.-> REV
+
+    UP["⬆️ 上游更新時"] -.->|"git fetch upstream<br/>重跑同一套規則"| SRC
+
+    style SRC fill:#f8f9fa,stroke:#868e96,color:#868e96
+    style P1 fill:#ffe3e3,stroke:#c92a2a,color:#c92a2a
+    style P2 fill:#e7f5ff,stroke:#1971c2,color:#1971c2
+    style P3 fill:#d3f9d8,stroke:#2f9e44,color:#2f9e44
+    style P4 fill:#ffe8cc,stroke:#d9480f,color:#d9480f
+    style P5 fill:#ffe3e3,stroke:#c92a2a,color:#c92a2a
+    style OUT fill:#c5f6fa,stroke:#0c8599,stroke-width:3px,color:#0c8599
+    style TEST fill:#f3d9fa,stroke:#862e9c,color:#862e9c
+    style REV fill:#fff4e6,stroke:#e67700,color:#e67700
+    style UP fill:#f8f9fa,stroke:#868e96,color:#868e96
+```
+
+
 
 > **保留原貌的部分**：作者的個人經歷、語氣與文化脈絡（如中國大陸的創業背景、備案制度、平台名稱）均予保留，本版本只做語言在地化，不改寫作者的敘事聲音。
 >
