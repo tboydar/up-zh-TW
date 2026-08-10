@@ -20,3 +20,15 @@ yarn-error.log*
 *.njsproj
 *.sln
 *.sw*
+
+# Python（繁體轉換腳本）
+__pycache__/
+*.py[cod]
+
+# 本地工具狀態（oh-my-claudecode / Claude Code）
+.omc/
+.claude/
+
+# 轉換暫存備份
+*.orig
+*.bak
