@@ -15,9 +15,9 @@
 
 這份指南不販賣焦慮，也不承諾捷徑。它想交付的是三件事：一套可執行的英文學習系統，一套使用 AI 學習與升級能力的方法，以及一份從低谷重新站起來的真實樣本。
 
-## 📊 一張圖看懂
+## 📊 全書總覽
 
-<summary>四張圖掌握全書：走什麼路、練什麼能力、Day 0 起怎麼做、每週怎麼循環。</summary>
+先掌握全書骨架：走什麼路、練什麼能力、Day 0 起怎麼做、每週怎麼循環，以及 AI 學習系統如何運作。
 
 ### 🗺️ 人生進階路線圖：五個階段
 
@@ -269,7 +269,7 @@ graph TB
 
 - [單字表（Word Lists）](docs/threads/word-list/Common.md)：把散落在不同場景裡的詞語收束成冊，覆蓋通用英文、程式語言、Prompt 和 Vibe Coding 等方向。
 
-[![Others@2x.png](docs/assets/Others@2x.svg)](docs/threads/part-2/x-misc.md)
+[![扯淡篇封面](docs/assets/Others@2x.svg)](docs/threads/part-2/x-misc.md)
 
 - [扯淡篇](docs/threads/part-2/x-misc.md)：一些關於學習、培訓、裝置選擇和個人經歷的雜談，輕一點，也真一點。
 - [Week 1](docs/threads/part-4/week-1.md)：一組關於睡眠、生活方式和壓力處理的英文練習內容，把語言練習放回真實生活。
@@ -290,7 +290,7 @@ AI 是這個時代遞到普通人手裡的一把新工具。它可以只是玩�
 
 ![token.love 產品頁面展示](docs/assets/token-love-domain.jpg)
 
-### AI資源庫：[ku0.com - 庫](https://ku0.com)
+### AI 資源庫：[ku0.com - 庫](https://ku0.com)
 
 如果你在實踐本指南的 AI 學習方案時，需要更穩定、更可信的 AI 帳戶與介面資源，可以瞭解：[ku0.com](https://ku0.com)。好的工具不必喧譁，它只需要在你真正要用的時候，可靠地站在那裡。
 
@@ -298,7 +298,7 @@ AI 是這個時代遞到普通人手裡的一把新工具。它可以只是玩�
 
 ### 最新動態：AI 賦能實體經濟
 
-2026 年 6 月 16 日，我以中國詞元雲端運算有限公司董事長的身分，受杭州阿里巴巴邀請，前往阿里雲杭州總部參觀考察。
+2026 年 6 月 16 日，我以中國詞元雲計算有限公司董事長的身分，受杭州阿里巴巴邀請，前往阿里雲杭州總部參觀考察。
 
 ![參觀阿里雲杭州總部](docs/assets/aliyun-hangzhou-2026-06-16-1.jpg)
 
@@ -371,14 +371,43 @@ AI 是這個時代遞到普通人手裡的一把新工具。它可以只是玩�
   1. **專有名詞保護** — 先把公司名/人名換成哨符再轉換，避免語意被破壞（例：`字節跳動` 曾被誤轉為 `位元組跳動`）
   2. [OpenCC](https://github.com/BYVoid/OpenCC) `s2twp` — 字元與基本台灣用語
   3. [`tw-dict.txt`](scripts/tw-dict.txt) — 台灣用語詞典（單字、履歷、國中、品質、透過…），以 fixpoint 迭代套用，處理規則彼此連鎖的情況
-  4. **一對多字元修正** — 修正 OpenCC 選錯的字，共 11 組：`只/隻`、`制/製`、`週/周`、`後/后`、`乾/幹/干`、`裡/里`、`麵/面`、`髮/發`、`複/復`、`準/准`、`臺/台`
-- **重跑方式**：`python3 scripts/zh-TW-convert.py`（需先 `brew install opencc`）
+  4. **一對多字元修正** — 修正 OpenCC 選錯的字，共 13 組：`只/隻`、`制/製`、`週/周`、`後/后`、`乾/幹/干`、`裡/里`、`麵/面`、`準/准`、`複/復`、`髮/發`、`媽/嗎`、`臺/台`、`檯/台`
+- **重跑方式**：`python3 scripts/zh-TW-convert.py`（需先安裝 OpenCC；macOS 可用 `brew install opencc`，其他平台請依 [OpenCC 官方文件](https://github.com/BYVoid/OpenCC) 安裝）
   - `--dry-run` 只報告不改檔｜`--report` 列出語境相依詞供人工判斷
 - **回歸測試**：`python3 scripts/test_convert.py` — 51 項測試，其中 **22 項為誤傷測試**，確保「一隻貓」「周長」「皇后」「牛肉麵」「這只不過」「批准」等正確用法不會被規則改壞。
 - **轉換範圍**：只跑 `docs/`（排除 `docs/en/` 英文版）。本檔（根目錄 README）刻意不納入自動轉換 —— 它含有轉換規則的描述文字，一併轉換會讓規則說明本身變成自我矛盾的內容。
 - **回報問題 / 補充用語**：歡迎至 [Issues](https://github.com/tboydar/up-zh-TW/issues) 提出，或直接編輯 [`scripts/tw-dict.txt`](scripts/tw-dict.txt)。
 
-#### 轉換流程圖解
+### 專案結構與本地預覽
+
+```text
+.
+├── README.md              # 倉庫首頁與台灣版說明
+├── SUMMARY.md             # 倉庫首頁視角的章節索引
+├── MAINTENANCE.md         # 內容維護與釋出前檢查清單
+├── docs/                  # 正體中文內容與 Docsify 站點
+│   ├── threads/           # 章節正文
+│   ├── assets/            # 圖片與 SVG 素材
+│   └── en/                # 英文版入口與已翻譯章節
+└── scripts/               # 台灣用語轉換、審校與內容檢查腳本
+```
+
+若想在本地預覽 Docsify 站點，可使用任一靜態伺服器，例如：
+
+```bash
+python3 -m http.server 8000 --directory docs
+```
+
+然後開啟 `http://localhost:8000/#/`。
+
+提交內容修改前，建議執行：
+
+```bash
+python3 scripts/test_convert.py
+node scripts/check-content.mjs
+```
+
+### 轉換流程圖解
 
 ```mermaid
 graph TB
@@ -387,7 +416,7 @@ graph TB
     P1["🛡️ ① 專有名詞保護<br/>公司名・人名 → 哨符<br/>避免『字節』→『位元組』"]
     P2["🔄 ② OpenCC s2twp<br/>字元與基本台灣用語"]
     P3["📖 ③ 台灣用語詞典<br/>單字・履歷・國中・透過<br/>fixpoint 迭代處理連鎖規則"]
-    P4["🔧 ④ 一對多字元修正<br/>共 11 組易錯字<br/>只隻・制製・週周・後后<br/>乾幹・裡里・麵面・髮發"]
+    P4["🔧 ④ 一對多字元修正<br/>共 13 組易錯字<br/>只隻・制製・週周・後后・乾幹<br/>裡里・麵面・準准・複復<br/>髮發・媽嗎・臺台・檯台"]
     P5["♻️ 還原專有名詞"]
 
     OUT[("🇹🇼 正體中文台灣版")]

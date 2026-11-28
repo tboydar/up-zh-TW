@@ -16,12 +16,12 @@
   <text x="960" y="130" text-anchor="middle"
         font-family="system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif"
         font-size="34" fill="#111827" font-weight="600">
-    本指南的特色介绍
+    本指南的特色介紹
   </text>
   <text x="960" y="172" text-anchor="middle"
         font-family="system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif"
         font-size="18" fill="#6B7280">
-    系统化学习并提升英语水平
+    系統化學習並提升英文程度
   </text>
 
   <!-- Section label -->
@@ -36,7 +36,7 @@
   <!-- width: 360, height: 220 -->
   <!-- row1 y=260, row2 y=540; x: 260, 780, 1300 -->
 
-  <!-- 1 结构化 -->
+  <!-- 1 結構化 -->
   <g transform="translate(260,260)" filter="url(#cardShadow)">
     <rect width="360" height="220" rx="20" fill="#FFFFFF"/>
   </g>
@@ -53,21 +53,21 @@
     <text x="180" y="105" text-anchor="middle"
           font-family="system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif"
           font-size="18" fill="#111827" font-weight="600">
-      结构化
+      結構化
     </text>
     <text x="180" y="135" text-anchor="middle"
           font-family="system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif"
           font-size="13" fill="#6B7280">
-      最优先构建知识框架
+      最優先建立知識架構
     </text>
     <text x="180" y="155" text-anchor="middle"
           font-family="system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif"
           font-size="13" fill="#6B7280">
-      先有结构，再填细节
+      先有結構，再填細節
     </text>
   </g>
 
-  <!-- 2 阶段化 -->
+  <!-- 2 階段化 -->
   <g transform="translate(780,260)" filter="url(#cardShadow)">
     <rect width="360" height="220" rx="20" fill="#FFFFFF"/>
   </g>
@@ -81,21 +81,21 @@
     <text x="180" y="105" text-anchor="middle"
           font-family="system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif"
           font-size="18" fill="#111827" font-weight="600">
-      阶段化
+      階段化
     </text>
     <text x="180" y="135" text-anchor="middle"
           font-family="system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif"
           font-size="13" fill="#6B7280">
-      分阶段、模块化推进学习任务
+      分階段、模組化推進學習任務
     </text>
     <text x="180" y="155" text-anchor="middle"
           font-family="system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif"
           font-size="13" fill="#6B7280">
-      循序渐进
+      循序漸進
     </text>
   </g>
 
-  <!-- 3 针对化 -->
+  <!-- 3 針對化 -->
   <g transform="translate(1300,260)" filter="url(#cardShadow)">
     <rect width="360" height="220" rx="20" fill="#FFFFFF"/>
   </g>
@@ -109,21 +109,21 @@
     <text x="180" y="105" text-anchor="middle"
           font-family="system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif"
           font-size="18" fill="#111827" font-weight="600">
-      针对化
+      針對化
     </text>
     <text x="180" y="135" text-anchor="middle"
           font-family="system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif"
           font-size="13" fill="#6B7280">
-      围绕时间和需求聚焦学习
+      圍繞時間和需求聚焦學習
     </text>
     <text x="180" y="155" text-anchor="middle"
           font-family="system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif"
           font-size="13" fill="#6B7280">
-      善用碎片时间
+      善用碎片時間
     </text>
   </g>
 
-  <!-- 4 实用性高 -->
+  <!-- 4 實用性高 -->
   <g transform="translate(260,540)" filter="url(#cardShadow)">
     <rect width="360" height="220" rx="20" fill="#FFFFFF"/>
   </g>
@@ -138,21 +138,21 @@
     <text x="180" y="105" text-anchor="middle"
           font-family="system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif"
           font-size="18" fill="#111827" font-weight="600">
-      实用性高
+      實用性高
     </text>
     <text x="180" y="135" text-anchor="middle"
           font-family="system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif"
           font-size="13" fill="#6B7280">
-      练习真实输出：简历、邮件
+      練習真實輸出：履歷、電子郵件
     </text>
     <text x="180" y="155" text-anchor="middle"
           font-family="system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif"
           font-size="13" fill="#6B7280">
-      写作、笔记、博客
+      寫作、筆記、部落格
     </text>
   </g>
 
-  <!-- 5 操作性强 -->
+  <!-- 5 操作性強 -->
   <g transform="translate(780,540)" filter="url(#cardShadow)">
     <rect width="360" height="220" rx="20" fill="#FFFFFF"/>
   </g>
@@ -165,17 +165,17 @@
     <text x="180" y="105" text-anchor="middle"
           font-family="system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif"
           font-size="18" fill="#111827" font-weight="600">
-      操作性强
+      操作性強
     </text>
     <text x="180" y="135" text-anchor="middle"
           font-family="system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif"
           font-size="13" fill="#6B7280">
-      精选高质量材料与示例
+      精選高品質材料與範例
     </text>
     <text x="180" y="155" text-anchor="middle"
           font-family="system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif"
           font-size="13" fill="#6B7280">
-      按步骤即可上手
+      按步驟即可上手
     </text>
   </g>
 
@@ -197,12 +197,12 @@
     <text x="180" y="135" text-anchor="middle"
           font-family="system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif"
           font-size="13" fill="#6B7280">
-      主要资源免费或低价
+      主要資源免費或低價
     </text>
     <text x="180" y="155" text-anchor="middle"
           font-family="system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif"
           font-size="13" fill="#6B7280">
-      少花钱也能高效学习
+      少花錢也能高效學習
     </text>
   </g>
 </svg>

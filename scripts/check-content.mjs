@@ -1,11 +1,11 @@
 #!/usr/bin/env node
-// 内容校验脚本（零依赖，仅用 Node 内置模块）。
-// 把 MAINTENANCE.md 里的人工检查清单落地为可自动执行的校验：
-//   1. 所有 Markdown 内的相对链接与图片路径真实存在；
-//   2. Docsify 的 `#/...` hash 路由解析到真实文件；
-//   3. 三个 SUMMARY.md 指向的文件都存在，且中文两份（根 / docs）条目一致；
-//   4. 复刻 MAINTENANCE.md 的陈旧字符串扫描（旧日期 / 旧域名 / WIP 等）。
-// 任意一项失败即以非 0 退出码结束，并打印「文件:行 问题」清单。
+// 內容校驗腳本（零相依，僅用 Node 內建模組）。
+// 把 MAINTENANCE.md 裡的人工檢查清單落地為可自動執行的校驗：
+//   1. 所有 Markdown 內的相對連結與圖片路徑真實存在；
+//   2. Docsify 的 `#/...` hash 路由解析到真實檔案；
+//   3. 三個 SUMMARY.md 指向的檔案都存在，且中文兩份（根 / docs）條目一致；
+//   4. 復刻 MAINTENANCE.md 的陳舊字串掃描（舊日期 / 舊域名 / WIP 等）。
+// 任一項失敗即以非 0 結束碼結束，並印出「檔案:行 問題」清單。
 //
 // 用法：node scripts/check-content.mjs
 
@@ -22,7 +22,7 @@ const addError = (file, line, msg) =>
 
 const IGNORE_DIRS = new Set([".git", "node_modules", ".github"]);
 
-/** 递归收集指定扩展名的文件。 */
+/** 遞迴收集指定副檔名的檔案。 */
 function walk(dir, exts, out = []) {
   for (const name of readdirSync(dir)) {
     if (IGNORE_DIRS.has(name)) continue;
@@ -36,7 +36,7 @@ function walk(dir, exts, out = []) {
 
 const isExternal = (t) => /^(https?:|mailto:|tel:|data:|\/\/)/i.test(t);
 
-/** 把 Docsify 的 `/threads/...` 路由解析为 docs 下的真实文件路径。 */
+/** 把 Docsify 的 `/threads/...` 路由解析為 docs 下的真實檔案路徑。 */
 function routeToFile(route) {
   let r = route.replace(/^\//, "");
   if (r === "") return join(DOCS, "README.md");
@@ -47,17 +47,17 @@ function routeToFile(route) {
 }
 
 /**
- * 把一个链接目标解析为应当存在的本地文件；返回 null 表示无需校验
- * （外部链接、页内锚点、空目标）。
+ * 把一個連結目標解析為應當存在的本地檔案；回傳 null 表示無需校驗
+ * （外部連結、頁內錨點、空目標）。
  */
 function resolveTarget(file, rawTarget) {
   let t = rawTarget.trim();
   if (!t) return null;
-  // 去掉 Markdown 链接里的可选 title： [x](path "title")
+  // 去掉 Markdown 連結裡的可選 title： [x](path "title")
   t = t.replace(/\s+["'].*$/, "").trim();
   if (!t || isExternal(t)) return null;
   if (t.startsWith("#/")) return routeToFile(t.slice(1));
-  if (t.startsWith("#")) return null; // 页内锚点，不校验
+  if (t.startsWith("#")) return null; // 頁內錨點，不校驗
   const pathPart = t.split("#")[0].split("?")[0];
   if (!pathPart) return null;
   try {
@@ -70,7 +70,7 @@ function resolveTarget(file, rawTarget) {
 const MD_LINK_RE = /!?\[[^\]]*\]\(([^)]+)\)/g; // [text](t) 与 ![alt](t)
 const HREF_RE = /href\s*=\s*["']([^"']+)["']/gi; // <a href="...">
 
-/** 逐文件提取链接，跳过围栏代码块，校验本地目标是否存在。 */
+/** 逐檔案提取連結，跳過圍欄程式碼區塊，校驗本地目標是否存在。 */
 function checkLinksInFile(file) {
   const text = readFileSync(file, "utf8");
   const lines = text.split("\n");
@@ -93,13 +93,13 @@ function checkLinksInFile(file) {
     for (const raw of targets) {
       const resolved = resolveTarget(file, raw);
       if (resolved && !existsSync(resolved)) {
-        addError(file, i + 1, `链接目标不存在: ${raw} -> ${relative(ROOT, resolved)}`);
+        addError(file, i + 1, `連結目標不存在: ${raw} -> ${relative(ROOT, resolved)}`);
       }
     }
   });
 }
 
-/** 提取一个 SUMMARY 文件里引用的内容文件（.md），归一化为 repo 根相对路径。 */
+/** 提取一個 SUMMARY 檔案裡引用的內容檔案（.md），歸一化為 repo 根相對路徑。 */
 function summaryTargets(file, prefix) {
   const text = readFileSync(file, "utf8");
   const set = new Set();
@@ -109,14 +109,14 @@ function summaryTargets(file, prefix) {
     const t = m[1].split("#")[0].split("?")[0].trim();
     if (!t || isExternal(t) || t.startsWith("#")) continue;
     if (extname(t) !== ".md") continue;
-    // prefix 用于把 docs/SUMMARY 的相对路径补成 repo 根视角，便于与根 SUMMARY 对比
+    // prefix 用於把 docs/SUMMARY 的相對路徑補成 repo 根視角，便於與根 SUMMARY 對比
     const norm = t.startsWith("docs/") ? t : prefix + t;
     set.add(norm);
   }
   return set;
 }
 
-/** 校验根 SUMMARY 与 docs/SUMMARY 引用的中文内容文件集合一致。 */
+/** 校驗根 SUMMARY 與 docs/SUMMARY 引用的中文內容檔案集合一致。 */
 function checkSummaryConsistency() {
   const rootSummary = join(ROOT, "SUMMARY.md");
   const docsSummary = join(DOCS, "SUMMARY.md");
@@ -125,17 +125,17 @@ function checkSummaryConsistency() {
   const docsSet = summaryTargets(docsSummary, "docs/");
   for (const t of rootSet)
     if (!docsSet.has(t))
-      addError(rootSummary, 0, `条目存在于根 SUMMARY 但缺失于 docs/SUMMARY: ${t}`);
+      addError(rootSummary, 0, `條目存在於根 SUMMARY 但缺失於 docs/SUMMARY: ${t}`);
   for (const t of docsSet)
     if (!rootSet.has(t))
-      addError(docsSummary, 0, `条目存在于 docs/SUMMARY 但缺失于根 SUMMARY: ${t}`);
+      addError(docsSummary, 0, `條目存在於 docs/SUMMARY 但缺失於根 SUMMARY: ${t}`);
 }
 
-/** 复刻 MAINTENANCE.md 的陈旧字符串扫描。 */
+/** 復刻 MAINTENANCE.md 的陳舊字串掃描。 */
 const STALE_PATTERNS = [
   "2026-03-20",
   "Learning with AI (2026 Edition)",
-  "利用 AI 学习（2026 版）",
+  "利用 AI 學習（2026 版）",
   "WIP",
   "2025 Note",
   "byoungd.github.io/English-level-up-tips",
@@ -152,7 +152,7 @@ function checkStaleStrings() {
     lines.forEach((line, i) => {
       for (const pat of STALE_PATTERNS) {
         if (line.includes(pat)) {
-          addError(file, i + 1, `命中陈旧字符串: "${pat}"`);
+          addError(file, i + 1, `命中陳舊字串: "${pat}"`);
         }
       }
     });
@@ -166,11 +166,11 @@ checkSummaryConsistency();
 checkStaleStrings();
 
 if (errors.length === 0) {
-  console.log(`✓ 内容校验通过：扫描 ${mdFiles.length} 个 Markdown 文件，未发现问题。`);
+  console.log(`✓ 內容校驗通過：掃描 ${mdFiles.length} 個 Markdown 檔案，未發現問題。`);
   process.exit(0);
 }
 
-console.error(`✗ 发现 ${errors.length} 个问题：\n`);
+console.error(`✗ 發現 ${errors.length} 個問題：\n`);
 for (const e of errors) {
   const loc = e.line ? `${e.file}:${e.line}` : e.file;
   console.error(`  ${loc}  ${e.msg}`);

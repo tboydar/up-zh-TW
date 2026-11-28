@@ -173,7 +173,7 @@ When I reviewed:
 - if I was sure a word had stuck, I crossed it out
 - I also added small marks: triangle = interesting, circle = saw it in a book/video recently, ear = pronunciation feels shaky, etc.
 
-![word notebook](../../../assets/单词本示意图.jpg)
+![word notebook](../../../assets/單字本示意圖.jpg)
 
 I’ve kept this habit since Dec 2010. I don’t use paper anymore—I sync it in a dictionary app and review during lunch breaks or after workouts.
 

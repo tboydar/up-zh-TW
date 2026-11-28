@@ -34,7 +34,8 @@
 ```bash
 git status -sb
 git diff --check
-rg -n "2026-03-20|Learning with AI \\(2026 Edition\\)|利用 AI 學習（2026 版）|WIP|2025 Note|byoungd.github.io/English-level-up-tips" README.md SUMMARY.md docs -g '*.md' -g '*.html'
+python3 scripts/test_convert.py
+node scripts/check-content.mjs
 ```
 
-如需檢查本地 Markdown 連結，可執行一個只讀腳本掃描相對連結是否存在；遇到 URL 編碼路徑時記得先做 `decodeURI`。
+`node scripts/check-content.mjs` 是只讀檢查，會掃描本地 Markdown 連結與圖片路徑是否存在（含 URL 編碼路徑的 `decodeURI`）、驗證中文兩份 SUMMARY 一致性，並復刻上述陳舊字串掃描。

@@ -102,7 +102,7 @@
 
 - [單字表（Word Lists）](threads/word-list/Common.md)：把散落在不同場景裡的詞語收束成冊，覆蓋通用英文、程式語言、Prompt 和 Vibe Coding 等方向。
 
-[![Others@2x.png](assets/Others@2x.svg)](threads/part-2/x-misc.md)
+[![扯淡篇封面](assets/Others@2x.svg)](threads/part-2/x-misc.md)
 
 - [扯淡篇](threads/part-2/x-misc.md)：一些關於學習、培訓、裝置選擇和個人經歷的雜談，輕一點，也真一點。
 - [Week 1](threads/part-4/week-1.md)：一組關於睡眠、生活方式和壓力處理的英文練習內容，把語言練習放回真實生活。
@@ -123,7 +123,7 @@ AI 是這個時代遞到普通人手裡的一把新工具。它可以只是玩�
 
 ![token.love 產品頁面展示](assets/token-love-domain.jpg)
 
-### AI資源庫：[ku0.com - 庫](https://ku0.com)
+### AI 資源庫：[ku0.com - 庫](https://ku0.com)
 
 如果你在實踐本指南的 AI 學習方案時，需要更穩定、更可信的 AI 帳戶與介面資源，可以瞭解：[ku0.com](https://ku0.com)。好的工具不必喧譁，它只需要在你真正要用的時候，可靠地站在那裡。
 
@@ -131,7 +131,7 @@ AI 是這個時代遞到普通人手裡的一把新工具。它可以只是玩�
 
 ### 最新動態：AI 賦能實體經濟
 
-2026 年 6 月 16 日，我以中國詞元雲端運算有限公司董事長的身分，受杭州阿里巴巴邀請，前往阿里雲杭州總部參觀考察。
+2026 年 6 月 16 日，我以中國詞元雲計算有限公司董事長的身分，受杭州阿里巴巴邀請，前往阿里雲杭州總部參觀考察。
 
 ![參觀阿里雲杭州總部](assets/aliyun-hangzhou-2026-06-16-1.jpg)
 

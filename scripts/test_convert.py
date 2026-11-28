@@ -2,11 +2,11 @@
 """轉換 pipeline 的回歸測試。
 
 用法：python3 scripts/test_convert.py
-需先安裝 opencc：brew install opencc
+需先安裝 OpenCC（macOS 可用 brew install opencc）
 
 測試分兩類：
   1. 修正案例 — 確認已知錯誤被修好
-  2. 誤傷案例 — 確認正確用法沒被改壞（同等重要，過度替換比漏replace更難發現）
+  2. 誤傷案例 — 確認正確用法沒被改壞（同等重要，過度替換比漏替換更難發現）
 """
 from __future__ import annotations
 
