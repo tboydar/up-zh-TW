@@ -395,10 +395,10 @@ AI 是這個時代遞到普通人手裡的一把新工具。它可以只是玩�
 若想在本地預覽 Docsify 站點，可使用任一靜態伺服器，例如：
 
 ```bash
-python3 -m http.server 8000 --directory docs
+python3 -m http.server --bind 127.0.0.1 8000 --directory docs
 ```
 
-然後開啟 `http://localhost:8000/#/`。
+然後開啟 `http://127.0.0.1:8000/#/`。
 
 提交內容修改前，建議執行：
 
