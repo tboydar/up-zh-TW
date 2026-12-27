@@ -21,10 +21,14 @@
   python3 scripts/zh-TW-convert.py --dry-run   # 只報告，不改檔
   python3 scripts/zh-TW-convert.py --report    # 只印語境相依詞的審校報告
   python3 scripts/test_convert.py              # 回歸測試
+
+需先安裝 OpenCC CLI（macOS: brew install opencc；Ubuntu: sudo apt-get install opencc）。
+Windows 可攜版可用環境變數 OPENCC_CONFIG 指向 s2twp.json 的絕對路徑。
 """
 from __future__ import annotations
 
 import argparse
+import os
 import re
 import subprocess
 from pathlib import Path
@@ -42,6 +46,7 @@ REVIEW_FILE = SCRIPTS / "tw-review.txt"
 PROTECTED_TERMS: list[str] = [
     "字节跳动", "字节", "网易", "高德", "周杰伦", "周国平",
     "字節跳動", "字節",  # 已是繁體的情況
+    "文本",  # 舊版 OpenCC s2twp 會把「文本」轉成「文字」；台灣慣用「文本」
 ]
 
 _SENTINEL = "@@ZHTW"  # ASCII 哨符，正常內容不會出現此序列
@@ -129,6 +134,9 @@ ONE_TO_MANY_FIXES: list[tuple[str, str]] = [
     (r"(總|董事長|經理|老)髮", r"\1發"),
     # 媽/嗎：語氣詞在句末用嗎，「媽的」是名詞
     (r"嗎的", "媽的"),
+    # 通過/透過：較舊版 OpenCC s2twp 會把「通過考試」一類 pass 義也轉成「透過」，
+    # 新版已修正；這裡明列需保留「通過」的搭配，讓各版本輸出一致。
+    (r"透過(考試|測驗|檢定|認證|體檢|安檢|筆試|口試|面試)", r"通過\1"),
     # 臺/台：台灣現行日常書寫統一用「台」（台灣、平台、舞台、電台、後台）
     # 「臺」僅保留於古典/正式專名（本語料無此需求）
     (r"臺", "台"),
@@ -160,11 +168,21 @@ def load_dict(path: Path) -> list[tuple[str, str]]:
 
 
 def opencc_s2twp(text: str) -> str:
-    """透過 opencc CLI 做 s2twp 轉換。"""
-    proc = subprocess.run(
-        ["opencc", "-c", "s2twp"],
-        input=text, text=True, capture_output=True, check=True,
-    )
+    """透過 opencc CLI 做 s2twp 轉換。
+
+    OPENCC_CONFIG 可指定設定檔路徑（例如 Windows 可攜版）；預設使用 s2twp。
+    """
+    config = os.environ.get("OPENCC_CONFIG", "s2twp")
+    try:
+        proc = subprocess.run(
+            ["opencc", "-c", config],
+            input=text, text=True, encoding="utf-8", capture_output=True, check=True,
+        )
+    except FileNotFoundError as exc:
+        raise SystemExit(
+            "找不到 opencc CLI；請先安裝 OpenCC（macOS: brew install opencc、"
+            "Ubuntu: sudo apt-get install opencc）。"
+        ) from exc
     return proc.stdout
 
 
@@ -175,11 +193,22 @@ def apply_dict(text: str, pairs: list[tuple[str, str]], max_passes: int = 5) -> 
     `地道英文→道地英文`，長詞優先排序會讓後者先跑，但此時文中還是
     「地道英語」而配不上；等前者跑完才出現「地道英文」，規則卻已跑過。
     迭代至 fixpoint 可解，max_passes 為防呆上限（避免規則互相循環）。
+    若目標詞本身含有來源詞（如 算力→運算力），以負向後查避免把已轉換的
+    「運算力」再展開成「運運算力」。
     """
     for _ in range(max_passes):
         before = text
         for src, dst in pairs:
-            text = text.replace(src, dst)
+            if src in dst and dst.count(src) == 1:
+                prefix, suffix = dst.split(src)
+                pattern = (
+                    (rf"(?<!{re.escape(prefix)})" if prefix else "")
+                    + re.escape(src)
+                    + (rf"(?!{re.escape(suffix)})" if suffix else "")
+                )
+                text = re.sub(pattern, lambda _m, d=dst: d, text)
+            else:
+                text = text.replace(src, dst)
         if text == before:
             break
     return text
