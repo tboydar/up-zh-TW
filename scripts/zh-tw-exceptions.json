@@ -1,0 +1,54 @@
+{
+  "version": 1,
+  "description": "已人工審校、確認保留的例外。file 為 repo 相對路徑；sha256 為原行去頭尾空白後的 UTF-8 SHA-256。",
+  "exceptions": [
+    {
+      "file": "docs/README.md",
+      "sha256": "540da2b700f71f3e91a10e6bf1ffa494410835079f386460898ee90b989bca7f",
+      "reason": "OpenCC 把「英文檔案」誤轉為「英文件案」；「英文檔案」是正確的台灣用法，保留原文。",
+      "sample": "- [閱讀篇](threads/part-1/4-reading.md)：閱讀像一條暗河，悄悄滋養詞彙、語感和表達；這一章透過原版書、英文檔案和英文社群建立穩定輸入。"
+    },
+    {
+      "file": "docs/README.md",
+      "sha256": "f92db05a3af215e926d0eab588d0302b2fbd330ec4711d5cfcf1e21511fecf45",
+      "reason": "「中國詞元雲計算有限公司」是公司登記專名，不可改為「雲端計算」。",
+      "sample": "2026 年 6 月 16 日，我以中國詞元雲計算有限公司董事長的身分，受杭州阿里巴巴邀請，前往阿里雲杭州總部參觀考察。"
+    },
+    {
+      "file": "docs/threads/part-1/1-understanding.md",
+      "sha256": "3d11c1de10477664220e61d2b8df7ac82047d2ed251770414bcfc7ad5114b026",
+      "reason": "OpenCC 把「英文檔案」誤轉為「英文件案」；「英文檔案」是正確的台灣用法，保留原文。",
+      "sample": "喜歡技術就讀英文檔案和 Issue；"
+    },
+    {
+      "file": "docs/threads/part-1/4-reading.md",
+      "sha256": "4b4e1b9e5bb946bdf1e24ab4bcfaf0b1944926699ccca165b8477e76e5992f56",
+      "reason": "OpenCC 把「英文檔案」誤轉為「英文件案」；「英文檔案」是正確的台灣用法，保留原文。",
+      "sample": "## 英文檔案怎麼讀"
+    },
+    {
+      "file": "docs/threads/part-1/4-reading.md",
+      "sha256": "1856ffd7a95278855aaa28728b731a477b9085b832ce47134ed5987e674ab79c",
+      "reason": "OpenCC 把「英文檔案」誤轉為「英文件案」；「英文檔案」是正確的台灣用法，保留原文。",
+      "sample": "在閱讀英文檔案的時候，難免會遇到一些生詞，當生詞量大概達到5個以上的時候，這個時候就需要我們先停下了，如果不先掌握這部分生詞，對之後的章節會造成巨大的影響，也請把這些生詞記錄下來，一個個查，先努力記住這部分單字。"
+    },
+    {
+      "file": "docs/threads/part-2/entrepreneurship.md",
+      "sha256": "71a8104f4163c6c732e9e9ca5c7df4777bec13ef74ec398dd82e061cebec65cc",
+      "reason": "「中國詞元雲計算有限公司」是公司登記專名，不可改為「雲端計算」。",
+      "sample": "到了 2026 年 6 月，我的身分又發生了變化：我是中國詞元雲計算有限公司董事長。圍繞 `token.love`、`t.city`、`ku0.com` 的新一輪創業，開始把我重新拉回技術、產品和真實產業現場。"
+    },
+    {
+      "file": "docs/threads/part-2/entrepreneurship.md",
+      "sha256": "13f9ca63480feac7bf5ccc6629b4e7d0a9748104221667d0c9d39f4145d061ec",
+      "reason": "「中國詞元雲計算有限公司」是公司登記專名，不可改為「雲端計算」。",
+      "sample": "2026 年 6 月 16 日，我以中國詞元雲計算有限公司董事長的身分，受杭州阿里巴巴邀請，前往阿里雲杭州總部參觀考察。那次參訪讓我更加堅定：AI 不應該只停留在概念裡，也不應該只是少數人手裡的工具。真正有價值的 AI，一定要走進產業，走進"
+    },
+    {
+      "file": "docs/threads/part-2/my-story.md",
+      "sha256": "f92db05a3af215e926d0eab588d0302b2fbd330ec4711d5cfcf1e21511fecf45",
+      "reason": "「中國詞元雲計算有限公司」是公司登記專名，不可改為「雲端計算」。",
+      "sample": "2026 年 6 月 16 日，我以中國詞元雲計算有限公司董事長的身分，受杭州阿里巴巴邀請，前往阿里雲杭州總部參觀考察。"
+    }
+  ]
+}

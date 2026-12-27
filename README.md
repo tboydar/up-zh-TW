@@ -374,7 +374,7 @@ AI 是這個時代遞到普通人手裡的一把新工具。它可以只是玩�
   4. **一對多字元修正** — 修正 OpenCC 選錯的字，共 13 組：`只/隻`、`制/製`、`週/周`、`後/后`、`乾/幹/干`、`裡/里`、`麵/面`、`準/准`、`複/復`、`髮/發`、`媽/嗎`、`臺/台`、`檯/台`
 - **重跑方式**：`python3 scripts/zh-TW-convert.py`（需先安裝 OpenCC；macOS 可用 `brew install opencc`，其他平台請依 [OpenCC 官方文件](https://github.com/BYVoid/OpenCC) 安裝）
   - `--dry-run` 只報告不改檔｜`--report` 列出語境相依詞供人工判斷
-- **回歸測試**：`python3 scripts/test_convert.py` — 51 項測試，其中 **22 項為誤傷測試**，確保「一隻貓」「周長」「皇后」「牛肉麵」「這只不過」「批准」等正確用法不會被規則改壞。
+- **回歸測試**：`python3 scripts/test_convert.py` — 57 項測試，其中 **25 項為誤傷測試**，確保「一隻貓」「周長」「皇后」「牛肉麵」「這只不過」「批准」「運算力」等正確用法不會被規則改壞。
 - **轉換範圍**：只跑 `docs/`（排除 `docs/en/` 英文版）。本檔（根目錄 README）刻意不納入自動轉換 —— 它含有轉換規則的描述文字，一併轉換會讓規則說明本身變成自我矛盾的內容。
 - **回報問題 / 補充用語**：歡迎至 [Issues](https://github.com/tboydar/up-zh-TW/issues) 提出，或直接編輯 [`scripts/tw-dict.txt`](scripts/tw-dict.txt)。
 
@@ -404,8 +404,12 @@ python3 -m http.server --bind 127.0.0.1 8000 --directory docs
 
 ```bash
 python3 scripts/test_convert.py
+python3 scripts/test_check_zh_tw.py
+python3 scripts/check_zh_tw.py
 node scripts/check-content.mjs
 ```
+
+需要安裝 [OpenCC](https://github.com/BYVoid/OpenCC) CLI（`brew install opencc` 或 `apt-get install opencc`）。`scripts/check_zh_tw.py` 會用同一套轉換流程重掃 `docs/` 非英文 Markdown，列出尚未台灣化或混入簡體的行；已人工確認保留的專名與語境用法登錄在 [`scripts/zh-tw-exceptions.json`](scripts/zh-tw-exceptions.json)。貢獻流程、例外清單格式與審校方式見 [`CONTRIBUTING.md`](CONTRIBUTING.md)。
 
 ### 轉換流程圖解
 
@@ -420,7 +424,7 @@ graph TB
     P5["♻️ 還原專有名詞"]
 
     OUT[("🇹🇼 正體中文台灣版")]
-    TEST{{"🧪 回歸測試 51 項<br/>含 22 項誤傷測試"}}
+    TEST{{"🧪 回歸測試 57 項<br/>含 25 項誤傷測試"}}
     REV["📋 tw-review.txt<br/>語境相依詞<br/>不自動換，人工判斷"]
 
     SRC ==> P1 ==> P2 ==> P3 ==> P4 ==> P5 ==> OUT

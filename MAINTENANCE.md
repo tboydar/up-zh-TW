@@ -35,7 +35,13 @@
 git status -sb
 git diff --check
 python3 scripts/test_convert.py
+python3 scripts/test_check_zh_tw.py
+python3 scripts/check_zh_tw.py
 node scripts/check-content.mjs
 ```
 
+上述指令與 `.github/workflows/ci.yml` 相同，push 與 pull request 都會在 Ubuntu 上以 OpenCC CLI 執行。本機需先安裝 OpenCC（`brew install opencc` 或 `apt-get install opencc`）；Windows 可攜版請以 `OPENCC_CONFIG` 指向 `s2twp.json` 的絕對路徑。
+
 `node scripts/check-content.mjs` 是只讀檢查，會掃描本地 Markdown 連結與圖片路徑是否存在（含 URL 編碼路徑的 `decodeURI`）、驗證中文兩份 SUMMARY 一致性，並復刻上述陳舊字串掃描。
+
+`python3 scripts/check_zh_tw.py` 以同一套轉換流程重掃 `docs/**/*.md`（排除 `docs/en/`），列出與台灣用語規範不一致的行。已人工審校保留的專名、語境用法或 OpenCC 已知誤轉，登錄在 `scripts/zh-tw-exceptions.json`（綁定檔案與原行 SHA-256，附保留原因）；原行修改後例外會失效並回報。格式與貢獻方式見 `CONTRIBUTING.md`。
